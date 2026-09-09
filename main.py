@@ -23,6 +23,7 @@ from keyword_expander import expand_titles
 from query_builder import build_query_plans
 from aggregator import merge_and_dedupe
 from level_filter import filter_listings
+from language_filter import filter_by_language
 from ranker import rank_listings
 from sources import adzuna, jsearch
 
@@ -119,6 +120,9 @@ def main():
 
     deduped = filter_listings(deduped)
     print(f"       {len(deduped)} remain after filtering to intern/working-student + Bavaria/remote")
+
+    deduped = filter_by_language(deduped)
+    print(f"       {len(deduped)} remain after filtering out advanced-German-required roles")
 
     if not deduped:
         print("\nNo listings found. Try broadening --location or check your API keys.")
