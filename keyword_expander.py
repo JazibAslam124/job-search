@@ -10,7 +10,7 @@ import json
 
 from groq import Groq
 
-MODEL = "qwen/qwen3.6-27b"
+MODEL = "openai/gpt-oss-120b"
 
 SYSTEM_PROMPT = """You expand a list of job titles into additional search \
 variants that job boards might use instead. Include synonyms, common \
@@ -47,7 +47,7 @@ def expand_titles(
         model=MODEL,
         max_tokens=1024,
         reasoning_format="hidden",
-        reasoning_effort="none",
+        reasoning_effort="low",
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user_msg},

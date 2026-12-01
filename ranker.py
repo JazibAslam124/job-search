@@ -14,7 +14,7 @@ from groq import Groq
 
 from models import JobListing
 
-MODEL = "qwen/qwen3.6-27b"
+MODEL = "openai/gpt-oss-120b"
 BATCH_SIZE = 12
 
 SYSTEM_PROMPT = """You are scoring job listings for fit against a candidate's \
@@ -78,7 +78,7 @@ def _score_batch(
         model=MODEL,
         max_tokens=2048,
         reasoning_format="hidden",
-        reasoning_effort="none",
+        reasoning_effort="low",
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user_msg},

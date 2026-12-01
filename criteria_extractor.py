@@ -9,7 +9,7 @@ from groq import Groq
 
 from models import SearchCriteria
 
-MODEL = "qwen/qwen3.6-27b"
+MODEL = "openai/gpt-oss-120b"
 
 SYSTEM_PROMPT = """You are a precise information-extraction engine. You read a \
 CV/resume and output ONLY a single JSON object describing the candidate's job \
@@ -57,7 +57,7 @@ def extract_criteria(cv_text: str, client: Groq) -> SearchCriteria:
         model=MODEL,
         max_tokens=1024,
         reasoning_format="hidden",
-        reasoning_effort="none",
+        reasoning_effort="low",
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": f"CV TEXT:\n\n{cv_text}"},

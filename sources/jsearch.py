@@ -48,7 +48,7 @@ def search(
     }
 
     try:
-        resp = requests.get(BASE_URL, headers=headers, params=params, timeout=15)
+        resp = requests.get(BASE_URL, headers=headers, params=params, timeout=45)
         resp.raise_for_status()
         data = resp.json()
     except requests.RequestException as e:
