@@ -44,7 +44,6 @@ def search(
         "query": f"{plan.keywords} in {plan.location}",
         "country": country,
         "language": language,
-        "employment_types": "INTERN,PARTTIME",
     }
 
     try:
